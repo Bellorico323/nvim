@@ -16,6 +16,7 @@ return {
           "dockerls",
           "docker_compose_language_service",
           "tailwindcss",
+					"jsonls"
         },
       })
     end,
@@ -31,6 +32,7 @@ return {
         "dockerls",
         "docker_compose_language_service",
         "tailwindcss",
+				"jsonls"
       }
 
       for _, server in ipairs(servers) do
