@@ -11,6 +11,9 @@ return {
       'dockerfile',
       'yaml',
       'prisma',
+      'html',
+      'css',
+      'javascript',
     })
 
     -- O branch main não liga o highlighting sozinho: ativa em todo buffer com parser disponível

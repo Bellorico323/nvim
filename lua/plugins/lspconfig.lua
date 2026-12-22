@@ -16,7 +16,9 @@ return {
           "dockerls",
           "docker_compose_language_service",
           "tailwindcss",
-					"jsonls"
+					"jsonls",
+          "html",
+          "cssls",
         },
       })
     end,
@@ -32,21 +34,27 @@ return {
         "dockerls",
         "docker_compose_language_service",
         "tailwindcss",
-				"jsonls"
+				"jsonls",
+        "html",
+        "cssls",
       }
 
       for _, server in ipairs(servers) do
         vim.lsp.config[server] = vim.lsp.config[server] or {}
         vim.lsp.config[server].capabilities = capabilities
         vim.lsp.enable(server)
-
-				on_attach = function(client, bufnr)
-					if server == "ts_ls" or server == "gopls" then
-						client.server_capabilities.documentFormattingProvider = false
-						client.server_capabilities.documentRangeFormattingProvider = false
-					end
-				end
       end
+
+      -- ts_ls e gopls não formatam: quem formata é o conform (prettierd / gofmt)
+      vim.api.nvim_create_autocmd("LspAttach", {
+        callback = function(args)
+          local client = vim.lsp.get_client_by_id(args.data.client_id)
+          if client and (client.name == "ts_ls" or client.name == "gopls") then
+            client.server_capabilities.documentFormattingProvider = false
+            client.server_capabilities.documentRangeFormattingProvider = false
+          end
+        end,
+      })
 
       vim.keymap.set('n', 'gd', vim.lsp.buf.definition, {})
       vim.keymap.set('n', 'K', vim.lsp.buf.hover, {})
