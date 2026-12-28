@@ -18,6 +18,9 @@ return {
         return vim.o.columns * 0.4
       end
     end,
+    -- Usa o fish (onde o starship está configurado) independente do $SHELL
+    -- herdado do emulador (Ghostty mantém $SHELL=/bin/zsh mesmo com command=fish)
+    shell = vim.fn.executable("/opt/homebrew/bin/fish") == 1 and "/opt/homebrew/bin/fish" or vim.o.shell,
     shade_terminals = false,
     persist_size = true,
     persist_mode = true,
